@@ -1,300 +1,1314 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Our Story</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Halee 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Sacramento&display=swap" rel="stylesheet">
+  :root {
+    --cream: #f8f4ef;
+    --parchment: #f0ead9;
+    --blush: #e8c4b8;
+    --rose: #c9857a;
+    --deep-rose: #9e5a52;
+    --text: #2e2017;
+    --muted: #7a6355;
+    --border: rgba(150, 100, 80, 0.15);
+    --card-bg: #fffdf9;
+    --accent-light: #f5e6e0;
+  }
 
-    <style>
-        body {
-            margin: 0;
-            padding: 50px 0;
-            background: #f2efe9;
-            font-family: 'Playfair Display', serif;
-        }
+  html { scroll-behavior: smooth; }
 
-        .paper {
-            background: #fffdf8;
-            width: 820px;
-            max-width: 94%;
-            margin: auto;
-            padding: 80px 85px;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
-            line-height: 1.9;
-        }
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
 
-        h1 {
-            font-family: 'Sacramento', cursive;
-            font-size: 52px;
-            text-align: center;
-            margin-bottom: 50px;
-        }
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px;
+  }
 
-        .date {
-            font-size: 20px;
-            font-weight: bold;
-            text-align: center;
-            margin-top: 90px;
-            margin-bottom: 25px;
-        }
+  /* ── WELCOME SCREEN ── */
+  #welcome {
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+  }
+  #welcome.hidden { opacity: 0; visibility: hidden; }
 
-        p {
-            font-size: 18px;
-            margin-bottom: 25px;
-        }
+  .welcome-inner { text-align: center; padding: 2rem; }
 
-        .memory {
-            margin: 40px 0;
-            text-align: center;
-        }
+  .welcome-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.4s forwards;
+  }
 
-        .memory img,
-        .memory video {
-            width: 100%;
-            max-width: 520px;
-            border-radius: 6px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-            margin-bottom: 15px;
-        }
+  .welcome-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
 
-        .caption {
-            font-size: 16px;
-            font-style: italic;
-            color: #555;
-        }
+  .welcome-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
 
-        .signature {
-            margin-top: 100px;
-            text-align: right;
-            font-family: 'Sacramento', cursive;
-            font-size: 36px;
-        }
-    </style>
+  .welcome-msg {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0 auto 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1s forwards;
+  }
+
+  .welcome-btn {
+    display: inline-block;
+    padding: 0.85rem 2.5rem;
+    background: var(--rose);
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.3s forwards;
+    transition: background 0.3s;
+  }
+  .welcome-btn:hover { background: var(--deep-rose); }
+
+  .petal-ring {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: fadeIn 2s ease 0.2s forwards;
+  }
+  .petal-ring:nth-child(2) {
+    width: 500px;
+    height: 500px;
+    animation-delay: 0.4s;
+    border-style: dashed;
+    opacity: 0;
+  }
+
+  /* ── MAIN CONTENT ── */
+  #main { opacity: 0; transition: opacity 1s ease; }
+  #main.visible { opacity: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(248, 244, 239, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--rose);
+    font-style: italic;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em { font-style: italic; color: var(--rose); }
+
+  .hero-sub {
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.9;
+    font-size: 0.95rem;
+  }
+
+  .hero-line {
+    width: 1px;
+    height: 60px;
+    background: var(--blush);
+    margin: 3rem auto 0;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 3rem;
+  }
+
+  /* ── LETTER CARD ── */
+  .letter-teaser {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3.5rem;
+    cursor: pointer;
+    transition: box-shadow 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-teaser::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--rose);
+  }
+  .letter-teaser:hover {
+    box-shadow: 0 20px 60px rgba(180, 100, 80, 0.12);
+    transform: translateY(-3px);
+  }
+
+  .letter-teaser-text .eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.8rem;
+  }
+  .letter-teaser-text h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .letter-teaser-text p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .letter-teaser-text .cta {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .letter-teaser-text .cta::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+  .letter-teaser:hover .cta::after { transform: translateX(4px); }
+
+  .letter-teaser-deco {
+    font-family: 'DM Serif Display', serif;
+    font-size: 8rem;
+    color: var(--accent-light);
+    line-height: 1;
+    text-align: center;
+    font-style: italic;
+    user-select: none;
+  }
+
+  /* ── MONTH CARDS GRID ── */
+  .months-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .month-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.3s, transform 0.3s;
+    position: relative;
+  }
+  .month-card:hover {
+    box-shadow: 0 20px 60px rgba(180, 100, 80, 0.12);
+    transform: translateY(-4px);
+  }
+
+  .month-card-header {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .month-card-header .month-num {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.4rem;
+  }
+  .month-card-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+  }
+
+  .month-card-body {
+    padding: 1.5rem 2rem;
+  }
+
+  .month-card-body .preview {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .month-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--rose);
+  }
+
+  .month-dots {
+    display: flex;
+    gap: 4px;
+  }
+  .month-dots span {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--blush);
+    display: inline-block;
+  }
+  .month-dots span.filled { background: var(--rose); }
+
+  /* ── MINI CALENDAR ── */
+  .mini-calendar {
+    background: var(--parchment);
+    border-top: 1px solid var(--border);
+    padding: 1.2rem 2rem;
+  }
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+  .cal-header .cal-month-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+  }
+  .cal-grid .day-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 2px 0;
+  }
+  .cal-grid .day {
+    font-size: 0.72rem;
+    padding: 3px 2px;
+    border-radius: 2px;
+    color: var(--muted);
+  }
+  .cal-grid .day.special {
+    background: var(--rose);
+    color: #fff;
+    font-weight: 400;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  .cal-grid .day.monthsary {
+    background: var(--text);
+    color: #fff;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  .cal-grid .day.light { color: var(--blush); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 18, 12, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 600;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+  .modal-overlay.open { opacity: 1; visibility: visible; }
+
+  .modal {
+    background: var(--card-bg);
+    border-radius: 4px;
+    max-width: 820px;
+    width: 100%;
+    margin: auto;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--muted);
+    line-height: 1;
+    z-index: 10;
+    padding: 0.5rem;
+  }
+  .modal-close:hover { color: var(--rose); }
+
+  .modal-inner { padding: 3rem 3.5rem; }
+
+  .modal-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.5rem;
+  }
+  .modal-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+  }
+  .modal-date-range {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+  }
+
+  /* Modal 2-col layout */
+  .modal-layout {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 660px) {
+    .modal-layout { grid-template-columns: 1fr; }
+    .letter-teaser { grid-template-columns: 1fr; }
+    .modal-inner { padding: 2rem 1.5rem; }
+  }
+
+  /* Memory entry */
+  .memory-entry {
+    margin-bottom: 2.8rem;
+    padding-bottom: 2.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .memory-entry:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .memory-date {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.6rem;
+  }
+  .memory-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+  }
+
+  .media-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .media-grid img,
+  .media-grid video {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 4px;
+    display: block;
+    object-fit: cover;
+  }
+  .media-grid video { width: 100%; max-width: 520px; }
+
+  .caption-text {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+
+  /* Modal sidebar calendar */
+  .sidebar-cal {
+    position: sticky;
+    top: 1rem;
+  }
+  .sidebar-cal h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .sidebar-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .sidebar-cal-grid .sl { font-size: 0.5rem; color: var(--muted); letter-spacing: 0.05em; }
+  .sidebar-cal-grid .sd {
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding: 2px 0;
+    border-radius: 2px;
+  }
+  .sidebar-cal-grid .sd.sp {
+    background: var(--rose);
+    color: #fff;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 0.6rem;
+  }
+  .sidebar-cal-grid .sd.ms {
+    background: var(--text);
+    color: #fff;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 0.6rem;
+  }
+  .sidebar-cal-grid .sd.em { color: #ccc; }
+
+  .cal-legend { margin-top: 0.8rem; }
+  .cal-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .cal-legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── LETTER MODAL ── */
+  .letter-content { font-family: 'Cormorant Garamond', serif; }
+  .letter-content .letter-section { margin-bottom: 2.5rem; }
+  .letter-content .letter-section-date {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.8rem;
+  }
+  .letter-content p {
+    font-size: 1.05rem;
+    line-height: 2.1;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .letter-content .sig {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--rose);
+    margin-top: 2rem;
+    text-align: right;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 0.4; }
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 2;
+  }
+  footer .sig {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--rose);
+    display: block;
+    margin-top: 1rem;
+  }
+</style>
 </head>
 <body>
 
-<div class="paper">
-
-    <h1>My Baby,</h1>
-
-    <!-- Introduction -->
-    <div class="date">HI poooo</div>
-    <p>
-        Made this simple letter of appreciation for you po. I hope you like it. Literal na 
-        simple letter lang po s'ya WHAGHAGHAGHAGAHG.
+<!-- ══ WELCOME SCREEN ══ -->
+<div id="welcome">
+  <div class="petal-ring"></div>
+  <div class="petal-ring"></div>
+  <div class="welcome-inner">
+    <p class="welcome-subtitle">A little something for you</p>
+    <h1 class="welcome-title">Hi, <em>Halee</em> 🤍</h1>
+    <p class="welcome-msg">
+      Five months. Not too long, not too short — just enough to know this is something worth treasuring. This is all of it, for you.
     </p>
-    
-    <!-- OCT 21 -->
-    <div class="date">October 21, 2025</div>
-    <p>
-        This is the time kung saan nag start lahat. Nung mga time na 'to is hindi ko alam
-        reason kung bakit kita napuntahan ng may lakas ng loob. Knowing myself po na
-        mahiyain talaga, is hindi ako ganon ka confident na kitain ka and all,
-        but I was wrong po. The moment na nakita kita non, first interaction natin
-        is super comfortable na agad natin.
-    </p>
+    <button class="welcome-btn" onclick="enterSite()">Open ♡</button>
+  </div>
+</div>
 
-    <div class="memory">
-        <video controls muted playsinline>
-            <source src="videos/first-meet.mp4" type="video/mp4">
-        </video>
-        <div class="caption">First time meeting you</div>
+<!-- ══ MAIN SITE ══ -->
+<div id="main">
+
+  <nav>
+    <span class="nav-logo">Our Story</span>
+    <div class="nav-links">
+      <a href="#letter">The Letter</a>
+      <a href="#months">Our Months</a>
     </div>
+  </nav>
 
-    <!-- OCT 25 -->
-    <div class="date">October 25, 2025</div>
-    <p>
-        This day is the day kung saan nag decide tayo na kumain sa labas for the first time.
-        This is also the day po kung saan binigyan moko ng flowers, my first ever flowers.
-        Alalang-alala kopa talaga non nung nabigla talaga ako na bigla mo akong binigyan ng flowers,
-        while ako mismo wala talagang dala. Pero aun, that time you look stunning po sa pink
-        dress mo, super pretty for real. Eto rin ung time na gumawa ako ng scene sa bonchon WHAGHAGHAGHAGAHG
-        nakakainisss, pero aun hindi ka na turn off kaya thank you HWGHAGHAHAG.
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow fade-in-up">January — May 2025</p>
+    <h2 class="hero-title fade-in-up">Five months of <em>choosing you</em>, every single day.</h2>
+    <p class="hero-sub fade-in-up">
+      Every date, every late night, every small moment — I kept them all. Here they are.
     </p>
+    <div class="hero-line"></div>
+  </div>
 
-    <div class="memory">
-        <img src="images/oct25.jpg">
-        <div class="caption">First Date</div>
+  <!-- LETTER SECTION -->
+  <section id="letter">
+    <p class="section-label fade-in-up">Before us</p>
+    <h2 class="section-title fade-in-up">The letter that started it all.</h2>
+    <div class="letter-teaser fade-in-up" onclick="openModal('letter-modal')">
+      <div class="letter-teaser-text">
+        <p class="eyebrow">Written late 2024</p>
+        <h3>My Baby,<br><em style="font-style:italic; color:var(--rose)">A Letter for You</em></h3>
+        <p>
+          Before the monthsaries, before the calendars, before all of this — I wrote you a letter. Simple and honest. 
+          Tap to read every word.
+        </p>
+        <span class="cta">Read the letter</span>
+      </div>
+      <div class="letter-teaser-deco">"</div>
     </div>
+  </section>
 
-    <!-- OCT 28 -->
-    <div class="date">October 28, 2025</div>
-    <p>
-        This day is the second date naman natin, nag nuan tayo first coffee date natin WHAGHAHA.
-        This day is also the day kung saan pinakilala na kita kina ralph in personal. The time
-        kung saan thankful ako, super happy, since proud and happy sakin si ralph.
-    </p>
-
-    <div class="memory">
-        <img src="images/oct28.jpg">
-        <div class="caption">First Coffee date with you</div>
+  <!-- MONTHS SECTION -->
+  <section id="months">
+    <p class="section-label fade-in-up">Month by month</p>
+    <h2 class="section-title fade-in-up">Every chapter, collected.</h2>
+    <div class="months-grid" id="months-grid">
+      <!-- Cards injected by JS -->
     </div>
+  </section>
 
-    <!-- NOV 4 -->
-    <div class="date">November 4, 2025</div>
-    <p>
-        This day naman is the time na first time kita ipagpaalam kay tita na gagabihin tayo umuwi
-        this is also the day na first time natin kumain sa McDo. As far as I remember, biglaan lang
-        din to kasi challenge na i-kiss moko. Aun, first time i-kiss mo ako sa cheeks ko HWGAHHAGA. 
-        Naaalala ko parin ung time na kilig na kilig ako WHGAHGHGAHGAHGAH. 
-    </p>
-
-    <div class="memory">
-        <img src="images/nov4.jpg">
-        <div class="caption">First Kiss on Cheeks</div>
-    </div>
-
-    <!-- NOV 12 -->
-    <div class="date">November 12, 2025</div>
-    <p>
-        On this day naman is the day na biglaan lang ung pagpunta ko, since ung plan na november 9
-        is hindi natuloy. So I decided na upon this day nalang ako magpapaalam kay tita, kasi hindi
-        kona talaga kaya na wala tayong label. Laluna, decided na talaga ako na ligawan ka. This day
-        meant everything to me po, even up until this day. This is also the time kung saan tita gave me 
-        permission to court you. This day is very special to me po talaga. Since, gustong-gusto ko na 
-        magpaalam talaga sa parent un ng taong gusto ko, and thankfully sobra kasi tinanggap ako ni tita,
-        as your suitor. Aun, a very special moment to me po.
-    </p>
-
-    <div class="memory">
-        <img src="images/nov12.jpg">
-        <div class="caption">A very special moment</div>
-    </div>
-
-    <!-- NOV 13 -->
-    <div class="date">November 13, 2025</div>
-    <p>
-        This day is the day po na nakuha ko ung President’s Lister ko na certificate. Eto rin ung day
-        na binigyan mo ulit ako ng flower, to congratulate me. Thank you so much poooo for it like for realll.
-    </p>
-
-    <div class="memory">
-        <img src="images/nov13.jpg">
-        <div class="caption">Thank you for being proud of me</div>
-    </div>
-
-    <!-- NOV 25 -->
-    <div class="date">November 25, 2025</div>
-    <p>
-        This day naman po is intrams, eto ung time na pinakilala kita kila warren, jen, and kyle. The time na
-        nakilala mo ung mga taong importante rin sa buhay ko. Also, the day na nag enjoy tayo both, first time na pumunta 
-        banda saamin, and also the first time na ma meet mo si papa. Eto rin ung day na kumain tayo ng pares for the first time
-        na magkasama.
-    </p>
-
-    <div class="memory">
-        <img src="images/nov25.jpg">
-        <div class="caption">Besties</div>
-    </div>
-
-    <!-- NOV 26 -->
-    <div class="date">November 26, 2025</div>
-    <p>
-        This day naman is the day na first time lying to you WHGHAGHAHA. Literal na lie kasi success ung surprise na flowers
-        wala pagpasensyahan mona first time giving flowers to someone talaga. This day is also the first time
-        na nakasama kita for over 1 day talaga, it was such a pleasant feeling talaga that time. Super happy.
-    </p>
-
-    <div class="memory">
-        <img src="images/nov26.jpg">
-        <div class="caption">One of my favorite surprises</div>
-    </div>
-
-    <!-- DEC 4 -->
-    <div class="date">December 4, 2025</div>
-    <p>
-        This day naman is nag decide tayo na mag meet up both before ako ma super busy. This day is also the day
-        na aun nag enjoy us both, since na late ng uwi talaga tayo non. SUPER HAPPYYYYY.
-    </p>
-
-    <div class="memory">
-        <img src="images/dec4.jpg">
-        <div class="caption">Choosing you, even on busy days</div>
-    </div>
-
-    <!-- DEC 6 -->
-    <div class="date">December 6, 2025</div>
-    <p>
-        This day naman is the day na super exhausted, tired, drained ko non, and also the day na inantay 
-        moko till 7 pm na makalabas para makasama moko. Nung time na 'to, sobrang na gu-guilty ako, kasi
-        pinag-antay kita ng sobrang tagal, but un seeing you in person again at that time, made me super happy,
-        sobrang laki ng nabawas sa pagod ko, it feels like I'm charging po that time. That time super duper 
-        grateful, happy ako na pinuntahan mo talaga ako despite you also being tired po. Thank you so much
-        that time halee.
-    </p>
-
-    <div class="memory">
-        <img src="images/dec6.jpg" alt="December 6 memory 1">
-    
-        <video controls muted playsinline>
-            <source src="videos/dec6.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-    
-        <div class="caption">Thank you for waiting for me</div>
-    </div>
-    
-
-    <!-- DEC 12 -->
-    <div class="date">December 12, 2025</div>
-    <p>
-        This day is the day na we had an argument, misundertanding. This day is the day nung pinuntahan kita
-        sa bahay nio talaga just to fix everything, this day is also the day where in I felt the sense of 
-        urgency na kailangan talaga kita makita, na we wouldn't be able to fix everything that time if
-        hindi kita pu-puntahan non. Kaya aun, thank you so much halee for letting me fix everything that time,
-        thank you for letting me come to you myself po, thank you for talking to me that time. Thank you po.
-    </p>
-
-    <!-- DEC 21 -->
-    <div class="date">December 21, 2025</div>
-    <p>
-        My favorite day. This day naman is the day na sinagot mo na ako. This day made me super duper happy
-        as this day serves one of the special moment that I will forever treasure my whole life. This day 
-        also taught me that, there's still someone that can truly risk, truly love me for who I am. This day
-        taught me that I truly deserve to be loved by someone that I truly loved, cherish with my whole life.
-        I love you always, and forever halee.
-    </p>
-
-    <div class="memory">
-        <img src="images/dec21-1.jpg" alt="December 21 memory 1">
-        <img src="images/dec21-2.jpg" alt="December 21 memory 2">
-        <img src="images/dec21-3.jpg" alt="December 21 memory 3">
-    
-        <video controls muted playsinline>
-            <source src="videos/dec21.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-    
-        <div class="caption">The day that changed everything</div>
-    </div>
-    
-
-    <!-- DEC 30 -->
-    <div class="date">December 30, 2025</div>
-    <p>
-        This day is the last day na makikita natin isa't isa, this day gave me so much joy, blessing, guidance,
-        understanding, as we accept each other, fix everything that has happened to us for the recent days. I'm truly
-        thankful that you came into my life, as you're the proof that I deserve to be love. Halee, thank you so much
-        for everything. Truly thank you for everything. You're the reason why I'm being so open to new experiences,
-        I truly appreaciate everything that you do for me, even after all of the misunderstandings that we had, we still
-        stay, fix, and still be together. I didn't expect my 2025 to be like this, I didn't expect that I'll be having
-        someone this year that will be my wife up until forever. I'm super grateful to God that he gave me a truly amazing
-        woman, which is just like my mother, that's why I'm super super duper grateful to have you. I'm really sorry for 
-        the attitudes, emotions, mindset, that I inflicted to you. I know that you know I'm only worried about you, but regardless
-        I did too much po. I forgot my boundaries, I forgot you din, I'm too focus on protecting you, kaya I'm really sorry.
-        Regardless, those misunderstandings really taught me a valuable lesson that I will forever treasure and carry within myself.
-        Happy New Year baby, always remember that you're my biggest plot twist for my whole 20 years of existing on this earth.
-        I love you forever and always.
-    </p>
-
-    <div class="signature">
-        Forever yours,<br>
-        Johann
-    </div>
+  <footer>
+    <p>Made with a lot of love, and a little bit of code.</p>
+    <p style="margin-top:0.5rem; font-size:0.75rem;">Happy 5th Monthsary, Halee. ♡</p>
+    <span class="sig">Forever yours, Johann</span>
+  </footer>
 
 </div>
 
+<!-- ══ LETTER MODAL ══ -->
+<div class="modal-overlay" id="letter-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('letter-modal')">✕</button>
+    <div class="modal-inner">
+      <p class="modal-eyebrow">Written before 2025 ended</p>
+      <h2 class="modal-title">My Baby,</h2>
+      <p class="modal-date-range">A personal letter — the one where it all began.</p>
+
+      <div class="letter-content">
+
+        <div class="letter-section">
+          <p class="letter-section-date">Hi poo</p>
+          <p>Made this simple letter of appreciation for you po. I hope you like it. Literal na simple letter lang po s'ya WHAGHAGHAGHAGAHG.</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">October 21, 2025</p>
+          <p>This is the time kung saan nag start lahat. Nung mga time na 'to is hindi ko alam reason kung bakit kita napuntahan ng may lakas ng loob. Knowing myself po na mahiyain talaga, is hindi ako ganon ka confident na kitain ka and all, but I was wrong po. The moment na nakita kita non, first interaction natin is super comfortable na agad natin.</p>
+          <div class="media-grid"><video controls muted playsinline style="width:100%;border-radius:2px;"><source src="Mentos/2025/videos/first-meet.mp4" type="video/mp4"></video></div>
+          <p class="caption-text">First time meeting you</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">October 25, 2025</p>
+          <p>This day is the day kung saan nag decide tayo na kumain sa labas for the first time. This is also the day po kung saan binigyan moko ng flowers, my first ever flowers. Alalang-alala kopa talaga non nung nabigla talaga ako na bigla mo akong binigyan ng flowers, while ako mismo wala talagang dala. Pero aun, that time you look stunning po sa pink dress mo, super pretty for real. Eto rin ung time na gumawa ako ng scene sa bonchon WHAGHAGHAGHAGAHG nakakainisss, pero aun hindi ka na turn off kaya thank you HWGHAGHAHAG.</p>
+          <div class="media-grid"><img src="Mentos/2025/images/oct25.jpg" alt="First Date" style="width:100%;max-width:520px;border-radius:4px;display:block;"></div>
+          <p class="caption-text">First Date</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">October 28, 2025</p>
+          <p>This day is the second date naman natin, nag nuan tayo first coffee date natin WHAGHAHA. This day is also the day kung saan pinakilala na kita kina ralph in personal. The time kung saan thankful ako, super happy, since proud and happy sakin si ralph.</p>
+          <div class="media-grid"><img src="Mentos/2025/images/oct28.jpg" alt="First Coffee Date" style="width:100%;max-width:520px;border-radius:4px;display:block;"></div>
+          <p class="caption-text">First Coffee date with you</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">November 4, 2025</p>
+          <p>This day naman is the time na first time kita ipagpaalam kay tita na gagabihin tayo umuwi — this is also the day na first time natin kumain sa McDo. As far as I remember, biglaan lang din to kasi challenge na i-kiss moko. Aun, first time i-kiss mo ako sa cheeks ko HWGAHHAGA. Naaalala ko parin ung time na kilig na kilig ako WHGAHGHGAHGAHGAH.</p>
+          <div class="media-grid"><img src="Mentos/2025/images/nov4.jpg" alt="First Kiss on Cheeks" style="width:100%;max-width:520px;border-radius:4px;display:block;"></div>
+          <p class="caption-text">First Kiss on Cheeks</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">November 12, 2025</p>
+          <p>On this day naman is the day na biglaan lang ung pagpunta ko, since ung plan na november 9 is hindi natuloy. So I decided na upon this day nalang ako magpapaalam kay tita, kasi hindi kona talaga kaya na wala tayong label. Laluna, decided na talaga ako na ligawan ka. This day meant everything to me po, even up until this day. This is also the time kung saan tita gave me permission to court you. This day is very special to me po talaga. Since, gustong-gusto ko na magpaalam talaga sa parent un ng taong gusto ko, and thankfully sobra kasi tinanggap ako ni tita, as your suitor. Aun, a very special moment to me po.</p>
+          <div class="media-grid"><img src="Mentos/2025/images/nov12.jpg" alt="A very special moment" style="width:100%;max-width:520px;border-radius:4px;display:block;"></div>
+          <p class="caption-text">A very special moment</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">November 13, 2025</p>
+          <p>This day is the day po na nakuha ko ung President's Lister ko na certificate. Eto rin ung day na binigyan mo ulit ako ng flower, to congratulate me. Thank you so much poooo for it like for realll.</p>
+          <div class="media-grid"><img src="Mentos/2025/images/nov13.jpg" alt="President's Lister" style="width:100%;max-width:520px;border-radius:4px;display:block;"></div>
+          <p class="caption-text">Thank you for being proud of me</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">November 25, 2025</p>
+          <p>This day naman po is intrams, eto ung time na pinakilala kita kila warren, jen, and kyle. The time na nakilala mo ung mga taong importante rin sa buhay ko. Also, the day na nag enjoy tayo both, first time na pumunta banda saamin, and also the first time na ma meet mo si papa. Eto rin ung day na kumain tayo ng pares for the first time na magkasama.</p>
+          <div class="media-grid"><img src="Mentos/2025/images/nov25.jpg" alt="Besties" style="width:100%;max-width:520px;border-radius:4px;display:block;"></div>
+          <p class="caption-text">Besties</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">November 26, 2025</p>
+          <p>This day naman is the day na first time lying to you WHGHAGHAHA. Literal na lie kasi success ung surprise na flowers — wala pagpasensyahan mona first time giving flowers to someone talaga. This day is also the first time na nakasama kita for over 1 day talaga, it was such a pleasant feeling talaga that time. Super happy.</p>
+          <div class="media-grid"><img src="Mentos/2025/images/nov26.jpg" alt="Surprise flowers" style="width:100%;max-width:520px;border-radius:4px;display:block;"></div>
+          <p class="caption-text">One of my favorite surprises</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">December 4, 2025</p>
+          <p>This day naman is nag decide tayo na mag meet up both before ako ma super busy. This day is also the day na aun nag enjoy us both, since na late ng uwi talaga tayo non. SUPER HAPPYYYYY.</p>
+          <div class="media-grid"><img src="Mentos/2025/images/dec4.jpg" alt="December 4" style="width:100%;max-width:520px;border-radius:4px;display:block;"></div>
+          <p class="caption-text">Choosing you, even on busy days</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">December 6, 2025</p>
+          <p>This day naman is the day na super exhausted, tired, drained ko non, and also the day na inantay moko till 7 pm na makalabas para makasama moko. Nung time na 'to, sobrang na gu-guilty ako, kasi pinag-antay kita ng sobrang tagal, but un seeing you in person again at that time, made me super happy, sobrang laki ng nabawas sa pagod ko, it feels like I'm charging po that time. That time super duper grateful, happy ako na pinuntahan mo talaga ako despite you also being tired po. Thank you so much that time halee.</p>
+          <div class="media-grid">
+            <img src="Mentos/2025/images/dec6.jpg" alt="December 6" style="width:100%;max-width:520px;border-radius:4px;display:block;">
+            <video controls muted playsinline style="width:100%;border-radius:2px;"><source src="Mentos/2025/videos/dec6.mp4" type="video/mp4"></video>
+          </div>
+          <p class="caption-text">Thank you for waiting for me</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">December 12, 2025</p>
+          <p>This day is the day na we had an argument, misundertanding. This day is the day nung pinuntahan kita sa bahay nio talaga just to fix everything, this day is also the day where in I felt the sense of urgency na kailangan talaga kita makita, na we wouldn't be able to fix everything that time if hindi kita pu-puntahan non. Kaya aun, thank you so much halee for letting me fix everything that time, thank you for letting me come to you myself po, thank you for talking to me that time. Thank you po.</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">December 21, 2025 ♡</p>
+          <p>My favorite day. This day naman is the day na sinagot mo na ako. This day made me super duper happy as this day serves one of the special moment that I will forever treasure my whole life. This day also taught me that, there's still someone that can truly risk, truly love me for who I am. This day taught me that I truly deserve to be loved by someone that I truly loved, cherish with my whole life. I love you always, and forever halee.</p>
+          <div class="media-grid">
+            <img src="Mentos/2025/images/dec21-1.jpg" alt="December 21" style="width:100%;max-width:520px;border-radius:4px;display:block;">
+            <img src="Mentos/2025/images/dec21-2.jpg" alt="December 21" style="width:100%;max-width:520px;border-radius:4px;display:block;">
+            <img src="Mentos/2025/images/dec21-3.jpg" alt="December 21" style="width:100%;max-width:520px;border-radius:4px;display:block;">
+            <video controls muted playsinline style="width:100%;border-radius:2px;"><source src="Mentos/2025/videos/dec21.mp4" type="video/mp4"></video>
+          </div>
+          <p class="caption-text">The day that changed everything</p>
+        </div>
+
+        <div class="letter-section">
+          <p class="letter-section-date">December 30, 2025</p>
+          <p>This day is the last day na makikita natin isa't isa, this day gave me so much joy, blessing, guidance, understanding, as we accept each other, fix everything that has happened to us for the recent days. I'm truly thankful that you came into my life, as you're the proof that I deserve to be love. Halee, thank you so much for everything. Truly thank you for everything. You're the reason why I'm being so open to new experiences, I truly appreaciate everything that you do for me, even after all of the misunderstandings that we had, we still stay, fix, and still be together. I didn't expect my 2025 to be like this, I didn't expect that I'll be having someone this year that will be my wife up until forever. I'm super grateful to God that he gave me a truly amazing woman, which is just like my mother, that's why I'm super super duper grateful to have you. I'm really sorry for the attitudes, emotions, mindset, that I inflicted to you. I know that you know I'm only worried about you, but regardless I did too much po. I forgot my boundaries, I forgot you din, I'm too focus on protecting you, kaya I'm really sorry. Regardless, those misunderstandings really taught me a valuable lesson that I will forever treasure and carry within myself. Happy New Year baby, always remember that you're my biggest plot twist for my whole 20 years of existing on this earth. I love you forever and always.</p>
+        </div>
+
+        <div class="sig">Forever yours,<br>Johann ♡</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MONTH MODALS (injected by JS) ══ -->
+<div id="month-modals"></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────
+const BASE = 'Mentos';
+
+const MONTHS = [
+  {
+    id: 'jan',
+    name: 'January',
+    num: '01',
+    year: 2025,
+    calYear: 2025,
+    calMonth: 0,
+    monthsaryDay: 21,
+    preview: 'The very start of everything together. Coffee dates, late nights, and the first times of so many things.',
+    dots: [true, true, true, true, false],
+    specialDays: [4, 10, 14, 18, 20, 21, 23, 26],
+    entries: [
+      {
+        date: 'January 4',
+        text: 'Add your caption here for Jan 4.',
+        media: [
+          { type: 'img', src: `${BASE}/January/Jan4-1.jpg` },
+          { type: 'img', src: `${BASE}/January/Jan4-2.jpg` },
+          { type: 'img', src: `${BASE}/January/Jan4-3.jpg` },
+        ]
+      },
+      {
+        date: 'January 10',
+        text: 'Add your caption here for Jan 10.',
+        media: [{ type: 'img', src: `${BASE}/January/Jan10-1.jpg` }]
+      },
+      {
+        date: 'January 14',
+        text: 'Add your caption here for Jan 14.',
+        media: [{ type: 'img', src: `${BASE}/January/Jan14-1.jpg` }]
+      },
+      {
+        date: 'January 18',
+        text: 'Add your caption here for Jan 18.',
+        media: [{ type: 'vid', src: `${BASE}/January/Jan18-1.mp4` }]
+      },
+      {
+        date: 'January 20',
+        text: 'Add your caption here for Jan 20.',
+        media: [
+          { type: 'img', src: `${BASE}/January/Jan20-1.jpg` },
+          { type: 'img', src: `${BASE}/January/Jan20-2.jpg` },
+        ]
+      },
+      {
+        date: 'January 21 ♡ (1st Monthsary)',
+        text: 'Add your caption for our very first monthsary.',
+        media: [
+          { type: 'img', src: `${BASE}/January/Jan21-1.jpg` },
+          { type: 'img', src: `${BASE}/January/Jan21-2.jpg` },
+          { type: 'img', src: `${BASE}/January/Jan21-3.jpg` },
+          { type: 'vid', src: `${BASE}/January/Jan21-4.mp4` },
+        ]
+      },
+      {
+        date: 'January 23',
+        text: 'Add your caption here for Jan 23.',
+        media: [
+          { type: 'img', src: `${BASE}/January/Jan23-1.jpg` },
+          { type: 'img', src: `${BASE}/January/Jan23-2.jpg` },
+          { type: 'img', src: `${BASE}/January/Jan23-3.jpg` },
+        ]
+      },
+      {
+        date: 'January 26',
+        text: 'Add your caption here for Jan 26.',
+        media: [
+          { type: 'img', src: `${BASE}/January/Jan26-1.jpg` },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'feb',
+    name: 'February',
+    num: '02',
+    year: 2025,
+    calYear: 2025,
+    calMonth: 1,
+    monthsaryDay: 21,
+    preview: 'Valentine\'s month, and so much more. Every day felt like a new reason to be grateful.',
+    dots: [true, true, true, true, true],
+    specialDays: [5, 8, 12, 13, 14, 20, 21, 28],
+    entries: [
+      {
+        date: 'February 5',
+        text: 'Add your caption here for Feb 5.',
+        media: [
+          { type: 'img', src: `${BASE}/February/Feb5-1.jpg` },
+          { type: 'vid', src: `${BASE}/February/Feb5-1.mp4` },
+        ]
+      },
+      {
+        date: 'February 8',
+        text: 'Add your caption here for Feb 8.',
+        media: [{ type: 'vid', src: `${BASE}/February/Feb8-1.mp4` }]
+      },
+      {
+        date: 'February 12',
+        text: '',
+        media: []
+      },
+      {
+        date: 'February 13',
+        text: 'Add your caption here for Feb 13.',
+        media: [{ type: 'img', src: `${BASE}/February/Feb13-1.jpg` }]
+      },
+      {
+        date: 'February 14 — Valentine\'s Day ♡',
+        text: 'Add your caption here for Feb 14.',
+        media: [
+          { type: 'vid', src: `${BASE}/February/Feb14-1.mp4` },
+        ]
+      },
+      {
+        date: 'February 20',
+        text: 'Add your caption here for Feb 20.',
+        media: [
+          { type: 'img', src: `${BASE}/February/Feb20-1.jpg` },
+          { type: 'img', src: `${BASE}/February/Feb20-2.jpg` },
+        ]
+      },
+      {
+        date: 'February 21 ♡ (2nd Monthsary)',
+        text: 'Add your caption for our second monthsary.',
+        media: []
+      },
+      {
+        date: 'February 28',
+        text: 'Add your caption here for Feb 28.',
+        media: [
+          { type: 'img', src: `${BASE}/February/Feb28-1.jpg` },
+          { type: 'vid', src: `${BASE}/February/Feb28-2.mp4` },
+          { type: 'img', src: `${BASE}/February/Feb28-3.jpeg` },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'mar',
+    name: 'March',
+    num: '03',
+    year: 2025,
+    calYear: 2025,
+    calMonth: 2,
+    monthsaryDay: 21,
+    preview: 'Café dinners and stolen kisses. March had its quiet magic.',
+    dots: [true, true, true, false, false],
+    specialDays: [20, 21, 22, 29, 30],
+    entries: [
+      {
+        date: 'March 20',
+        text: 'Add your caption here for March 20.',
+        media: [
+          { type: 'img', src: `${BASE}/March/march20-1.jpeg` },
+        ]
+      },
+      {
+        date: 'March 21 ♡ (3rd Monthsary)',
+        text: 'Add your caption for our third monthsary.',
+        media: []
+      },
+      {
+        date: 'March 22',
+        text: 'Add your caption here for March 22.',
+        media: [
+          { type: 'img', src: `${BASE}/March/march22-1.jpeg` },
+          { type: 'vid', src: `${BASE}/March/march22-2.mp4` },
+        ]
+      },
+      {
+        date: 'March 29',
+        text: 'Add your caption here for March 29.',
+        media: [{ type: 'img', src: `${BASE}/March/march29-1.jpeg` }]
+      },
+      {
+        date: 'March 30',
+        text: 'Add your caption here for March 30.',
+        media: [
+          { type: 'img', src: `${BASE}/March/march30-1.jpeg` },
+          { type: 'img', src: `${BASE}/March/March30-2.jpeg` },
+        ]
+      },
+      {
+        date: 'Café Dinner & Kisses ♡',
+        text: 'Café dinner. A kiss with lipstick. Some things you just never forget.',
+        media: [
+          { type: 'img', src: `${BASE}/March/Cafe dinner.jpeg` },
+          { type: 'img', src: `${BASE}/March/Kiss with lipstick.jpeg` },
+          { type: 'img', src: `${BASE}/March/kiss.jpeg` },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'apr',
+    name: 'April',
+    num: '04',
+    year: 2025,
+    calYear: 2025,
+    calMonth: 3,
+    monthsaryDay: 21,
+    preview: 'April Fools, April dates — and April 26, the kind of day you remember for a long time.',
+    dots: [true, true, true, true, false],
+    specialDays: [1, 21, 26, 30],
+    entries: [
+      {
+        date: 'April 1',
+        text: 'Add your caption here for April 1.',
+        media: [{ type: 'img', src: `${BASE}/April/April1-1.jpeg` }]
+      },
+      {
+        date: 'April 21 ♡ (4th Monthsary)',
+        text: 'Happy 4th monthsary. Thank you for four months of everything.',
+        media: [
+          { type: 'img', src: `${BASE}/April/April21-1.jpeg` },
+        ]
+      },
+      {
+        date: 'April 26',
+        text: 'Add your caption here for April 26.',
+        media: [
+          { type: 'vid', src: `${BASE}/April/April26-1.mp4` },
+          { type: 'vid', src: `${BASE}/April/April26-2.mp4` },
+          { type: 'img', src: `${BASE}/April/April26-3.jpeg` },
+          { type: 'vid', src: `${BASE}/April/April26-4.mp4` },
+          { type: 'img', src: `${BASE}/April/April26-5.jpg` },
+        ]
+      },
+      {
+        date: 'April 30',
+        text: 'Add your caption here for April 30.',
+        media: [
+          { type: 'img', src: `${BASE}/April/April30-1.jpeg` },
+          { type: 'img', src: `${BASE}/April/April30-2.jpeg` },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'may',
+    name: 'May',
+    num: '05',
+    year: 2025,
+    calYear: 2025,
+    calMonth: 4,
+    monthsaryDay: 21,
+    preview: 'Five months. You\'re still the best thing that happened to me this year. Happy monthsary, Halee.',
+    dots: [true, false, false, false, false],
+    specialDays: [3, 21],
+    entries: [
+      {
+        date: 'May 3',
+        text: 'Add your caption here for May 3.',
+        media: [
+          { type: 'img', src: `${BASE}/May/May3-1.jpg` },
+          { type: 'img', src: `${BASE}/May/May3-2.jpg` },
+        ]
+      },
+      {
+        date: 'May 21 ♡ — 5th Monthsary',
+        text: 'Happy 5th monthsary, Halee. Here\'s this whole website — a little proof that I pay attention, that I remember, that I care. I love you.',
+        media: []
+      },
+    ]
+  },
+];
+
+// ─── CALENDAR BUILDER ────────────────────────────────────────────────
+function buildCalendar(year, month, specialDays, monthsaryDay, containerClass) {
+  const days = ['S','M','T','W','T','F','S'];
+  const firstDay = new Date(year, month, 1).getDay();
+  const totalDays = new Date(year, month + 1, 0).getDate();
+
+  let html = `<div class="${containerClass}">`;
+  days.forEach(d => html += `<span class="${containerClass === 'cal-grid' ? 'day-label' : 'sl'}">${d}</span>`);
+
+  for (let i = 0; i < firstDay; i++) {
+    html += `<span class="${containerClass === 'cal-grid' ? 'day light' : 'sd em'}"></span>`;
+  }
+  for (let d = 1; d <= totalDays; d++) {
+    const isMonthsary = d === monthsaryDay;
+    const isSpecial = specialDays.includes(d);
+    let cls = containerClass === 'cal-grid' ? 'day' : 'sd';
+    if (isMonthsary) cls += ' monthsary ms';
+    else if (isSpecial) cls += ' special sp';
+    html += `<span class="${cls}">${d}</span>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+// ─── RENDER MONTHS GRID ──────────────────────────────────────────────
+function renderMonthsGrid() {
+  const grid = document.getElementById('months-grid');
+  const modalsContainer = document.getElementById('month-modals');
+
+  MONTHS.forEach(m => {
+    // Dots HTML
+    const dotsHTML = m.dots.map(f => `<span class="${f ? 'filled' : ''}"></span>`).join('');
+
+    // Card
+    const card = document.createElement('div');
+    card.className = 'month-card fade-in-up';
+    card.onclick = () => openModal(`modal-${m.id}`);
+    card.innerHTML = `
+      <div class="month-card-header">
+        <div class="month-num">Month ${parseInt(m.num)} of 2025</div>
+        <h3>${m.name}</h3>
+      </div>
+      <div class="month-card-body">
+        <p class="preview">${m.preview}</p>
+        <div class="month-meta">
+          <span>${m.specialDays.length} special day${m.specialDays.length > 1 ? 's' : ''}</span>
+          <div class="month-dots">${dotsHTML}</div>
+        </div>
+      </div>
+      <div class="mini-calendar">
+        <div class="cal-header">
+          <span class="cal-month-name">${m.name} ${m.calYear}</span>
+          <span style="font-size:0.6rem; color:var(--rose); letter-spacing:0.1em;">♡ = monthsary</span>
+        </div>
+        ${buildCalendar(m.calYear, m.calMonth, m.specialDays, m.monthsaryDay, 'cal-grid')}
+      </div>
+    `;
+    grid.appendChild(card);
+
+    // Modal
+    const entriesHTML = m.entries.map(e => {
+      const mediaHTML = e.media.length ? `
+        <div class="media-grid">
+          ${e.media.map(med => {
+            if (med.type === 'vid') {
+              return `<video controls muted playsinline style="width:100%;max-width:520px;border-radius:4px;display:block;"><source src="${med.src}" type="video/mp4"></video>`;
+            }
+            return `<img src="${med.src}" alt="${e.date}" style="width:100%;max-width:520px;border-radius:4px;display:block;">`;
+          }).join('')}
+        </div>` : '';
+
+      const textHTML = e.text
+        ? `<p class="memory-text">${e.text}</p>`
+        : `<p class="memory-text" style="color:var(--blush); font-style:italic;">[ A day remembered without a photo — just you and the moment. ]</p>`;
+
+      return `
+        <div class="memory-entry">
+          <p class="memory-date">${e.date}</p>
+          ${textHTML}
+          ${mediaHTML}
+        </div>`;
+    }).join('');
+
+    const sidebarCal = `
+      <div class="sidebar-cal">
+        <h4>${m.name} ${m.calYear}</h4>
+        ${buildCalendar(m.calYear, m.calMonth, m.specialDays, m.monthsaryDay, 'sidebar-cal-grid')}
+        <div class="cal-legend">
+          <div class="cal-legend-item">
+            <span class="cal-legend-dot" style="background:var(--rose)"></span> Special day
+          </div>
+          <div class="cal-legend-item">
+            <span class="cal-legend-dot" style="background:var(--text)"></span> Monthsary ♡
+          </div>
+        </div>
+      </div>`;
+
+    const modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.id = `modal-${m.id}`;
+    modal.onclick = function(e) { if (e.target === this) closeModal(this.id); };
+    modal.innerHTML = `
+      <div class="modal">
+        <button class="modal-close" onclick="closeModal('modal-${m.id}')">✕</button>
+        <div class="modal-inner">
+          <p class="modal-eyebrow">Month ${parseInt(m.num)} — 2025</p>
+          <h2 class="modal-title">${m.name}</h2>
+          <p class="modal-date-range">${m.preview}</p>
+          <div class="modal-layout">
+            <div class="letter-content">
+              ${entriesHTML}
+            </div>
+            ${sidebarCal}
+          </div>
+        </div>
+      </div>`;
+    modalsContainer.appendChild(modal);
+  });
+}
+
+// ─── WELCOME & ENTER ─────────────────────────────────────────────────
+function enterSite() {
+  document.getElementById('welcome').classList.add('hidden');
+  const main = document.getElementById('main');
+  main.classList.add('visible');
+  setTimeout(initObserver, 200);
+}
+
+// ─── MODAL OPEN/CLOSE ────────────────────────────────────────────────
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+
+// ─── SCROLL ANIMATIONS ───────────────────────────────────────────────
+function initObserver() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in-up').forEach(el => io.observe(el));
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────
+renderMonthsGrid();
+</script>
 </body>
 </html>
